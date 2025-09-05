@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data                # persist sqlite DB
+      - ./:/app                         # mount code for dev (comment this out in production)
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
