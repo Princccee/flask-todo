@@ -4,7 +4,8 @@ import sqlite3
 from pathlib import Path
 from datetime import datetime
 
-DB_PATH = Path(__file__).parent / "data" / "todos.db"
+# DB_PATH = Path(__file__).parent / "data" / "todos.db"
+DB_PATH = Path("/app/data/todo.db")
 
 def get_db():
     db = getattr(g, "_database", None)
@@ -34,7 +35,7 @@ def init_db():
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
 
-@app.before_first_request
+@app.before_request
 def startup():
     init_db()
 

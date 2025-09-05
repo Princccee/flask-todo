@@ -15,6 +15,7 @@ COPY . .
 
 # create a non-root user (good practice)
 RUN addgroup --system app && adduser --system --ingroup app app
+RUN mkdir -p /app/data && chmod 777 /app/data
 USER app
 
 EXPOSE 5000
